@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21-jdk AS builder
+FROM eclipse-temurin:21.0.13.1_2-jdk AS builder
 
 WORKDIR /app
 
@@ -11,7 +11,9 @@ COPY api/src ./src
 RUN chmod +x ./gradlew
 RUN ./gradlew clean bootJar -x test
 
-FROM eclipse-temurin:21-jre
+# 21.0.13.1+ 고정: CVE-2026-114938(Java4Shell, Base64 디코더 AVX-512 인트린식 힙 오버플로) 수정판.
+# 플로팅 태그(21-jre)는 캐시/빌드 시점에 따라 취약 버전이 들어올 수 있어 패치 버전을 명시한다.
+FROM eclipse-temurin:21.0.13.1_2-jre
 
 WORKDIR /app
 

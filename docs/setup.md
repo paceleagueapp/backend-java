@@ -55,7 +55,7 @@ cd api
 
 ## Docker
 
-`Dockerfile`은 **저장소 루트에서** 빌드합니다(빌드 컨텍스트가 `api/`와 `web/` 둘 다 필요하기 때문). 2-stage 빌드: `eclipse-temurin:21-jdk`로 `api/`의 `bootJar`를 빌드하고, `eclipse-temurin:21-jre` 런타임 이미지에 jar와 `web/`(`/web-dist` 경로)을 함께 담습니다. `/web-dist`는 앱이 서빙하지 않고, 배포 시 이미지에서 꺼내 EC2의 Nginx 웹루트로 옮기는 용도입니다 ([infra.md](./infra.md) 참고).
+`Dockerfile`은 **저장소 루트에서** 빌드합니다(빌드 컨텍스트가 `api/`와 `web/` 둘 다 필요하기 때문). 2-stage 빌드: `eclipse-temurin:21.0.13.1_2-jdk`로 `api/`의 `bootJar`를 빌드하고, `eclipse-temurin:21.0.13.1_2-jre` 런타임 이미지에 jar와 `web/`(`/web-dist` 경로)을 함께 담습니다. `/web-dist`는 앱이 서빙하지 않고, 배포 시 이미지에서 꺼내 EC2의 Nginx 웹루트로 옮기는 용도입니다 ([infra.md](./infra.md) 참고).
 
 ```bash
 docker build -t paceleague .          # 저장소 루트에서 실행
